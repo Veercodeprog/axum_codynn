@@ -17,9 +17,10 @@ pub async fn create(
         id: *next_id,
         title: payload.title,
         done: false,
-    } * next_id += 1;
-    (&mut tasks).push(task);
-    (StatusCode::CREATED, Json(task));
+    };
+    *next_id += 1;
+    (&mut tasks).push(task.clone());
+    (StatusCode::CREATED, Json(task))
 }
 
 pub async fn list(State(state): State<AppState>) -> Json<Vec<Task>> {
@@ -36,14 +37,14 @@ pub async fn get_one(
         .iter()
         .find(|t| t.id == id)
         .map(|t| Json(t.clone()))
-        .ok_or(StatusCode::NotFound)
+        .ok_or(StatusCode::NOT_FOUND)
 }
 
 pub async fn update(
     State(state): State<AppState>,
     Path(id): Path<u32>,
-    Json(payload): Json(UpdateTask),
-) -> Result<json<Task>, StatusCode> {
+    Json(payload): Json<UpdateTask>,
+) -> Result<Json<Task>, StatusCode> {
     let mut tasks = state.tasks.lock().unwrap();
     let task = tasks
         .iter_mut()

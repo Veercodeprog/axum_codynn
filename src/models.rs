@@ -1,9 +1,9 @@
-use serde::{Deserialise, Serialize};
+use serde::{Deserialize, Serialize};
 #[derive(Serialize, Clone)]
 pub struct Task {
-    id: u32,
-    title: String,
-    done: bool,
+    pub id: u32,
+    pub title: String,
+    pub done: bool,
 }
 
 #[derive(Deserialize)]
@@ -12,7 +12,7 @@ pub struct CreateTask {
 }
 
 #[derive(Deserialize)]
-pub struct UpadteTask {
+pub struct UpdateTask {
     pub title: Option<String>,
     pub done: Option<bool>,
 }
